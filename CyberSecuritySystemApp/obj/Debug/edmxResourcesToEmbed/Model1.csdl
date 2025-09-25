@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="CyberSecuritySystem1Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="FakeAttack">
+    <Key>
+      <PropertyRef Name="AttackID" />
+    </Key>
+    <Property Name="AttackID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SystemID" Type="Int32" />
+    <Property Name="AttackType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Severity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Timestamp" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="System" Relationship="Self.FK__FakeAttac__Syste__440B1D61" FromRole="FakeAttacks" ToRole="Systems" />
+  </EntityType>
+  <EntityType Name="Log">
+    <Key>
+      <PropertyRef Name="LogID" />
+    </Key>
+    <Property Name="LogID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SystemID" Type="Int32" />
+    <Property Name="EventDescription" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Timestamp" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="System" Relationship="Self.FK__Logs__SystemID__44FF419A" FromRole="Logs" ToRole="Systems" />
+  </EntityType>
+  <EntityType Name="Role">
+    <Key>
+      <PropertyRef Name="RoleID" />
+    </Key>
+    <Property Name="RoleID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Users" Relationship="Self.FK__Users__RoleID__45F365D3" FromRole="Roles" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="sysdiagram">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="System">
+    <Key>
+      <PropertyRef Name="SystemID" />
+    </Key>
+    <Property Name="SystemID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SystemName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="IPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Location" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="FakeAttacks" Relationship="Self.FK__FakeAttac__Syste__440B1D61" FromRole="Systems" ToRole="FakeAttacks" />
+    <NavigationProperty Name="Logs" Relationship="Self.FK__Logs__SystemID__44FF419A" FromRole="Systems" ToRole="Logs" />
+    <NavigationProperty Name="Vulnerabilities" Relationship="Self.FK__Vulnerabi__Syste__46E78A0C" FromRole="Systems" ToRole="Vulnerabilities" />
+  </EntityType>
+  <EntityType Name="TrainingMaterial">
+    <Key>
+      <PropertyRef Name="MaterialID" />
+    </Key>
+    <Property Name="MaterialID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="VulnerabilityType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Solution" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="UserID" />
+    </Key>
+    <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="RoleID" Type="Int32" />
+    <NavigationProperty Name="Role" Relationship="Self.FK__Users__RoleID__45F365D3" FromRole="Users" ToRole="Roles" />
+  </EntityType>
+  <EntityType Name="Vulnerability">
+    <Key>
+      <PropertyRef Name="VulnerabilityID" />
+    </Key>
+    <Property Name="VulnerabilityID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SystemID" Type="Int32" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Severity" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DetectionDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="System" Relationship="Self.FK__Vulnerabi__Syste__46E78A0C" FromRole="Vulnerabilities" ToRole="Systems" />
+  </EntityType>
+  <Association Name="FK__FakeAttac__Syste__440B1D61">
+    <End Role="Systems" Type="Self.System" Multiplicity="0..1" />
+    <End Role="FakeAttacks" Type="Self.FakeAttack" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Systems">
+        <PropertyRef Name="SystemID" />
+      </Principal>
+      <Dependent Role="FakeAttacks">
+        <PropertyRef Name="SystemID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Logs__SystemID__44FF419A">
+    <End Role="Systems" Type="Self.System" Multiplicity="0..1" />
+    <End Role="Logs" Type="Self.Log" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Systems">
+        <PropertyRef Name="SystemID" />
+      </Principal>
+      <Dependent Role="Logs">
+        <PropertyRef Name="SystemID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Users__RoleID__45F365D3">
+    <End Role="Roles" Type="Self.Role" Multiplicity="0..1" />
+    <End Role="Users" Type="Self.User" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Roles">
+        <PropertyRef Name="RoleID" />
+      </Principal>
+      <Dependent Role="Users">
+        <PropertyRef Name="RoleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Vulnerabi__Syste__46E78A0C">
+    <End Role="Systems" Type="Self.System" Multiplicity="0..1" />
+    <End Role="Vulnerabilities" Type="Self.Vulnerability" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Systems">
+        <PropertyRef Name="SystemID" />
+      </Principal>
+      <Dependent Role="Vulnerabilities">
+        <PropertyRef Name="SystemID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="CyberSecuritySystem1Entities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="FakeAttacks" EntityType="Self.FakeAttack" />
+    <EntitySet Name="Logs" EntityType="Self.Log" />
+    <EntitySet Name="Roles" EntityType="Self.Role" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+    <EntitySet Name="Systems" EntityType="Self.System" />
+    <EntitySet Name="TrainingMaterials" EntityType="Self.TrainingMaterial" />
+    <EntitySet Name="Users" EntityType="Self.User" />
+    <EntitySet Name="Vulnerabilities" EntityType="Self.Vulnerability" />
+    <AssociationSet Name="FK__FakeAttac__Syste__440B1D61" Association="Self.FK__FakeAttac__Syste__440B1D61">
+      <End Role="Systems" EntitySet="Systems" />
+      <End Role="FakeAttacks" EntitySet="FakeAttacks" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Logs__SystemID__44FF419A" Association="Self.FK__Logs__SystemID__44FF419A">
+      <End Role="Systems" EntitySet="Systems" />
+      <End Role="Logs" EntitySet="Logs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Users__RoleID__45F365D3" Association="Self.FK__Users__RoleID__45F365D3">
+      <End Role="Roles" EntitySet="Roles" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Vulnerabi__Syste__46E78A0C" Association="Self.FK__Vulnerabi__Syste__46E78A0C">
+      <End Role="Systems" EntitySet="Systems" />
+      <End Role="Vulnerabilities" EntitySet="Vulnerabilities" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

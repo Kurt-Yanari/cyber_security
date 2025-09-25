@@ -1,0 +1,53 @@
+﻿<Window x:Class="CyberSecuritySystemApp.RegistrationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CyberSecuritySystemApp"
+        mc:Ignorable="d"
+        Title="Регистрация" Height="1024" Width="1680"
+        Background="#FF1E1E1E"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Margin="60">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Grid.Column="1" Text="Регистрация нового пользователя" 
+                   FontSize="36" Foreground="White" FontWeight="Bold" 
+                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <!-- Логин -->
+        <TextBlock Grid.Row="1" Grid.Column="1" Text="Логин:" FontSize="24" Foreground="White" VerticalAlignment="Center" />
+        <TextBox Grid.Row="1" Grid.Column="2" Name="LoginTextBox" FontSize="24" Height="40" />
+
+        <!-- Пароль -->
+        <TextBlock Grid.Row="2" Grid.Column="1" Text="Пароль:" FontSize="24" Foreground="White" VerticalAlignment="Center" />
+        <PasswordBox Grid.Row="2" Grid.Column="2" Name="PasswordBox" FontSize="24" Height="40" />
+
+        <!-- Подтверждение пароля -->
+        <TextBlock Grid.Row="3" Grid.Column="1" Text="Подтвердите пароль:" FontSize="24" Foreground="White" VerticalAlignment="Center" />
+        <PasswordBox Grid.Row="3" Grid.Column="2" Name="ConfirmPasswordBox" FontSize="24" Height="40" />
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,40,0,0">
+            <Button Name="RegisterButton" Content="Зарегистрироваться" Width="250" Height="60" FontSize="22" Background="#FF0078D7" Foreground="White" Click="RegisterButton_Click"/>
+            <Button Name="BackButton" Content="Назад" Width="150" Height="60" FontSize="22" Background="#FF2D2D30" Foreground="White" Click="BackButton_Click"/>
+        </StackPanel>
+
+        <!-- Сообщение об ошибке -->
+        <TextBlock Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Name="ErrorMessageTextBlock" Foreground="Red" FontSize="20" TextWrapping="Wrap" Margin="0,20,0,0" />
+    </Grid>
+</Window>
